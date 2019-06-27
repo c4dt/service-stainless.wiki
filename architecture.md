@@ -35,11 +35,31 @@ Following the previous paragraphs', the demonstrator requires the following info
 * Addresses of the deployed contracts
 
 ## Initialization of the BEvm cothority
-* Create ByzCoin instance --> ByzCoinID, `bcadmin_key`
-* bcadmin: Create `bevmadmin_key`
-* bcadmin: Create `Darc_bevm`, with rules {`spawn:bevm` --> `bevmadmin_key`, `invoke:bevm.credit`, `invoke:bevm.transaction` --> `Darc_bevm_user`}
-* bcadmin: Create user keys
-* bcadmin: Create `Darc_bevm_user` with user keys
-* bevmadmin: Create BEvm instance (--> `bevmadmin` command-line tool calling `spawn:bevm`) --> BEvm Instance ID
+* Create ByzCoin instance --> ByzCoinID, `bcadmin_key`, Darc_admin
+```
+bcadmin --config . create --roster roster.toml
+```
+* bevm_admin: Create `bevm_admin_key`
+```
+bcadmin --config . key
+```
+* bevm_user: Create `bevm_user_key`
+```
+bcadmin --config . key
+```
+* bc_admin: Create `Darc_bevm` for bevm_admin
+```
+bcadmin --config . darc add --bc bc-<ByzCoinID>.cfg --unrestricted --identity ed25519:<bevm_admin_pub> --desc "BEvm Darc"
+```
+* bevm_admin: Add rules to `Darc_bevm`
+```
+bcadmin --config . link roster.toml <ByzCoinID> --darc <Darc_bevm_ID> --identity ed25519:<bevm_admin_pub>
+bcadmin --config . darc rule --bc bc-<ByzCoinID>.cfg --rule "bevm:spawn" --identity ed25519:<bevm_admin_pub>
+bcadmin --config . darc rule --bc bc-<ByzCoinID>.cfg --rule "bevm:invoke.credit" --identity ed25519:<bevm_user_pub>
+bcadmin --config . darc rule --bc bc-<ByzCoinID>.cfg --rule "bevm:invoke.transaction" --identity ed25519:<bevm_user_pub>
+```
+* bevm_admin: Create BEvm instance (--> `bevmadmin` command-line tool calling `spawn:bevm`) --> BEvm Instance ID
+
 (...)
-* bevmuser: Credit EVM accounts (`invoke:bevm.credit`), deploy and interact with Smart Contracts (`invoke:bevm.transaction`)
+
+* bevm_user: Credit EVM accounts (`invoke:bevm.credit`), deploy and interact with Smart Contracts (`invoke:bevm.transaction`)
