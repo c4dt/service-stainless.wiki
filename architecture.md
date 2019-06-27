@@ -33,3 +33,13 @@ Following the previous paragraphs', the demonstrator requires the following info
 * Darc private key for signing instructions to the BEvm instance
 * EVM Account private key
 * Addresses of the deployed contracts
+
+## Initialization of the BEvm cothority
+* Create ByzCoin instance --> ByzCoinID, `bcadmin_key`
+* bcadmin: Create `bevmadmin_key`
+* bcadmin: Create `Darc_bevm`, with rules {`spawn:bevm` --> `bevmadmin_key`, `invoke:bevm.credit`, `invoke:bevm.transaction` --> `Darc_bevm_user`}
+* bcadmin: Create user keys
+* bcadmin: Create `Darc_bevm_user` with user keys
+* bevmadmin: Create BEvm instance (--> `bevmadmin` command-line tool calling `spawn:bevm`) --> BEvm Instance ID
+(...)
+* bevmuser: Credit EVM accounts (`invoke:bevm.credit`), deploy and interact with Smart Contracts (`invoke:bevm.transaction`)
