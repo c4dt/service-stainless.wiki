@@ -37,7 +37,7 @@ Following the previous paragraphs', the demonstrator requires the following info
 ## Initialization of the BEvm cothority
 * bc_admin: Create ByzCoin instance --> ByzCoinID, `bcadmin_key`, `Darc_admin`
 ```
-bcadmin --config . create --roster roster.toml
+bcadmin --config . create --roster roster.toml --interval 500ms
 ```
 * bevm_admin: Create `bevm_admin_key`
 ```
