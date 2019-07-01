@@ -59,7 +59,7 @@ bcadmin --config . darc rule --bc bc-<ByzCoinID>.cfg --rule "invoke:bevm.credit"
 bcadmin --config . darc rule --bc bc-<ByzCoinID>.cfg --rule "invoke:bevm.transaction" --identity ed25519:<bevm_user_pub>
 ```
 * bevm_admin: Create BEvm instance (--> `bevmadmin` command-line tool calling `spawn:bevm`) --> BEvm Instance ID
-
-(...)
-
+```
+bevmadmin --config . spawn --bc bc-<ByzCoinID>.cfg
+```
 * bevm_user: Credit EVM accounts (`invoke:bevm.credit`), deploy and interact with Smart Contracts (`invoke:bevm.transaction`)
