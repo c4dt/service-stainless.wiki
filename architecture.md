@@ -22,16 +22,15 @@ Following the previous paragraphs', the demonstrator requires the following info
 * BEvm cothority information:
   * Roster
   * ByzCoinID
-  * Admin Darc
-  * Instance ID of the BEvm contract on the BEvm cothority
+  * BEvm contract Instance ID
 * Address of the Conode running the Stainless service
 * Other:
-  * Darc private key for signing instructions to the BEvm instance
+  * BEvm user private key for signing instructions to the BEvm instance
 
 ## User data stored in local storage
-* Instance ID of the BEvm contract
-* Darc private key for signing instructions to the BEvm instance
-* EVM Account private key
+* BEvm contract Instance ID
+* BEvm user private key for signing instructions to the BEvm instance (same for all users)
+* EVM Account private key, account nonce (unique per user)
 * Addresses of the deployed contracts
 
 ## Initialization of the BEvm cothority
