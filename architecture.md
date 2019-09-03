@@ -54,6 +54,7 @@ bcadmin --config . darc add --bc bc-<ByzCoinID>.cfg --unrestricted --identity ed
 ```
 bcadmin --config . link roster.toml <ByzCoinID> --darc <Darc_bevm_ID> --identity ed25519:<bevm_admin_pub>
 bcadmin --config . darc rule --bc bc-<ByzCoinID>.cfg --rule "spawn:bevm" --identity ed25519:<bevm_admin_pub>
+bcadmin --config . darc rule --bc bc-<ByzCoinID>.cfg --rule "delete:bevm" --identity ed25519:<bevm_admin_pub>
 bcadmin --config . darc rule --bc bc-<ByzCoinID>.cfg --rule "invoke:bevm.credit" --identity ed25519:<bevm_user_pub>
 bcadmin --config . darc rule --bc bc-<ByzCoinID>.cfg --rule "invoke:bevm.transaction" --identity ed25519:<bevm_user_pub>
 ```
